@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="Padelz bot — asisten AI pribadi.">
+  <title>Padelz bot</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">P</div><div><strong>Padelz bot</strong><small>PERSONAL AI</small></div></div>
+      <button class="new-chat" id="newChat">＋ Percakapan baru</button>
+      <div class="side-label">RUANG KERJA</div>
+      <button class="side-link active" data-mode="chat">◉　Chat AI</button>
+      <button class="side-link" data-mode="banner">▧　Ide desain banner</button>
+      <button class="side-link" data-mode="promo">✦　Konsep promosi</button>
+      <button class="side-link" data-mode="image">▣　Analisis gambar</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>Mode demo aktif</span>
+        <small>AI online disambungkan nanti</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button>
+        <div class="top-title"><span class="live-dot"></span><span id="modeTitle">Chat AI</span></div>
+        <button class="icon-btn" id="clearChat" title="Bersihkan percakapan" aria-label="Bersihkan percakapan">⌫</button>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="orb"><span>P</span></div>
+        <div class="eyebrow">PERSONAL INTELLIGENCE ASSISTANT</div>
+        <h1>Halo, bre.<br><em>Ada yang bisa dibangun?</em></h1>
+        <p>Padelz bot siap bantu merancang ide, menyusun konsep, dan mengembangkan pekerjaan kreatifmu.</p>
+        <div class="quick-grid">
+          <button class="quick-card" data-prompt="Buatkan 3 konsep desain banner promosi percetakan yang modern."><span>▧</span><b>Konsep banner</b><small>Ide visual dan headline</small></button>
+          <button class="quick-card" data-prompt="Buatkan konsep video promosi 15 detik untuk CP PRINTING GALERY."><span>✦</span><b>Ide promosi</b><small>Naskah dan storyboard</small></button>
+          <button class="quick-card" data-prompt="Bantu saya menganalisis gambar yang akan saya unggah."><span>▣</span><b>Analisis gambar</b><small>Komposisi dan elemen visual</small></button>
+          <button class="quick-card" data-prompt="Bantu saya menyusun rencana kerja yang jelas dan bertahap."><span>⌁</span><b>Rencana kerja</b><small>Langkah yang terstruktur</small></button>
+        </div>
+      </section>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <div class="composer-wrap">
+        <div class="attachment-preview" id="attachmentPreview" hidden></div>
+        <form class="composer" id="chatForm">
+          <label class="attach-btn" for="imageInput" title="Pilih gambar">＋</label>
+          <input type="file" id="imageInput" accept="image/*" hidden>
+          <textarea id="promptInput" rows="1" placeholder="Tulis pesan untuk Padelz bot..." aria-label="Pesan"></textarea>
+          <button class="send-btn" type="submit" aria-label="Kirim pesan">➤</button>
+        </form>
+        <div class="composer-note">Padelz bot versi awal · Jawaban saat ini menggunakan mode demo.</div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

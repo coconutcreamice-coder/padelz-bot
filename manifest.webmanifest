@@ -1,0 +1,10 @@
+{
+  "name": "Padelz bot",
+  "short_name": "Padelz bot",
+  "description": "Asisten AI pribadi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07110d",
+  "theme_color": "#07110d",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
