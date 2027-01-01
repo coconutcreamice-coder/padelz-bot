@@ -25,18 +25,49 @@ function addMessage(text, who="bot") {
   messages.append(row);
   window.scrollTo({top: document.body.scrollHeight, behavior:"smooth"});
 }
-function send(text) {
+async function send(text) {
   const value = (text || input.value).trim();
   if (!value && !selectedImage) return;
-  const shown = selectedImage ? `${value || "Tolong analisis gambar ini."}\n[Gambar terlampir: ${selectedImage.name}]` : value;
+
+  const shown = selectedImage
+    ? value || "Tolong analisis gambar ini."
+    : value;
+
   addMessage(shown, "user");
   input.value = "";
   input.style.height = "auto";
-  const reply = demoReply(value);
+
+  try {
+    const response = await fetch(
+      "https://padelz-bot-api.coconutcreamice.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: shown })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Backend tidak merespons");
+    }
+
+    const data = await response.json();
+    addMessage(
+      data.message || "Backend berhasil dihubungi!",
+      "bot"
+    );
+  } catch (error) {
+    addMessage(
+      "Koneksi backend gagal. Periksa koneksi internet dan Worker.",
+      "bot"
+    );
+  }
+
   selectedImage = null;
   $("#attachmentPreview").hidden = true;
   $("#attachmentPreview").innerHTML = "";
-  setTimeout(() => addMessage(reply), 450);
 }
 $("#chatForm").addEventListener("submit", e => { e.preventDefault(); send(); });
 input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight,130)+"px"; });
